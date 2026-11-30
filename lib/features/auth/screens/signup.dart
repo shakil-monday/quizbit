@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:quizbit/features/auth/auth_controller.dart';
 import 'package:quizbit/features/auth/screens/emailconfirm.dart';
+import 'package:quizbit/features/auth/screens/login.dart';
 import 'package:quizbit/widgets/cus_text_field.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -123,7 +124,6 @@ class _SignupScreenState extends State<SignupScreen> {
                       return null;
                     },
                   ),
-                  // CusTextField("Enter Your Email", emailController),
 
                   SizedBox(height: 15),
                   TextFormField(
@@ -144,12 +144,6 @@ class _SignupScreenState extends State<SignupScreen> {
                     },
                   ),
                   SizedBox(height: 15),
-                  // SizedBox(height: 15),
-                  // CusTextField(
-                  //   "Confirm Password",
-                  //   confirmPasswordController,
-                  //   obscureText: true,
-                  // ),
                   TextFormField(
                     controller: confirmPasswordController,
                     obscureText: true,
@@ -165,7 +159,15 @@ class _SignupScreenState extends State<SignupScreen> {
                     },
                   ),
                   SizedBox(height: 25),
-                  TextButton(onPressed: () {}, child: Text("Already User?")),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => LoginScreen()),
+                      );
+                    },
+                    child: Text("Already User?"),
+                  ),
                   SizedBox(
                     width: double.infinity,
                     height: 50,
