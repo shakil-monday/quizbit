@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:quizbit/features/auth/auth_controller.dart';
 import 'package:quizbit/features/quiz/questionModel.dart';
 import 'package:quizbit/model/quizModel.dart';
 import 'package:quizbit/features/quiz/quiz_screen.dart';
