@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:quizbit/core/utils/snackbar_helper.dart';
 import 'package:quizbit/features/auth/auth_controller.dart';
 import 'package:quizbit/features/auth/screens/emailconfirm.dart';
 import 'package:quizbit/features/auth/screens/login.dart';
-import 'package:quizbit/widgets/cus_text_field.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -24,6 +24,7 @@ class _SignupScreenState extends State<SignupScreen> {
   String? errorMessage;
 
   Future<void> _signUp() async {
+    SnackbarHelper.showInfo(context, "Creating your account");
     setState(() {
       isLoading = true;
       errorMessage = null;
@@ -40,10 +41,16 @@ class _SignupScreenState extends State<SignupScreen> {
     });
 
     if (success) {
+      SnackbarHelper.showSucess(
+        context,
+        "Account created! Please, confirm your email and login.",
+      );
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => EmailConfirmScreen()),
       );
+    } else {
+      SnackbarHelper.showError(context, "Error Occured ${errorMessage}");
     }
   }
 
@@ -172,14 +179,21 @@ class _SignupScreenState extends State<SignupScreen> {
                     width: double.infinity,
                     height: 50,
                     child: ElevatedButton(
-                      onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          _signUp();
-                        } else {
-                          print("validation failed");
-                        }
-                      },
-                      child: Text("Create Account"),
+                      onPressed: isLoading
+                          ? null
+                          : () {
+                              if (_formKey.currentState!.validate()) {
+                                _signUp();
+                              } else {
+                                SnackbarHelper.showSucess(
+                                  context,
+                                  "Please enter all field correctly",
+                                );
+                              }
+                            },
+                      child: isLoading
+                          ? CircularProgressIndicator()
+                          : Text("Create Account"),
                     ),
                   ),
                   SizedBox(height: 10),

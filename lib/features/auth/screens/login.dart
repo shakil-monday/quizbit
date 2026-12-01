@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:quizbit/core/utils/snackbar_helper.dart';
 import 'package:quizbit/features/auth/auth_controller.dart';
 import 'package:quizbit/features/auth/screens/signup.dart';
 import 'package:quizbit/features/home/home_screen.dart';
@@ -21,6 +22,7 @@ class _LoginScreenState extends State<LoginScreen> {
   String? errorMessage;
 
   Future<void> _login() async {
+    SnackbarHelper.showInfo(context, "Logging you in a while...");
     setState(() {
       isLoading = true;
       errorMessage = null;
@@ -37,11 +39,24 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     if (success) {
+      SnackbarHelper.showSucess(context, "Login Successfull");
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => HomeScreen()),
       );
+    } else {
+      SnackbarHelper.showError(context, "Error Occured ${errorMessage}");
     }
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      SnackbarHelper.showInfo(context, "Login require to continue");
+    });
   }
 
   @override
@@ -141,14 +156,16 @@ class _LoginScreenState extends State<LoginScreen> {
                     width: double.infinity,
                     height: 50,
                     child: ElevatedButton(
-                      onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          // print("Valid input");
-                          _login();
-                        } else {
-                          print("Invalid input");
-                        }
-                      },
+                      onPressed: isLoading
+                          ? null
+                          : () {
+                              if (_formKey.currentState!.validate()) {
+                                // print("Valid input");
+                                _login();
+                              } else {
+                                print("Invalid input");
+                              }
+                            },
                       child: isLoading
                           ? CircularProgressIndicator()
                           : Text("Login"),

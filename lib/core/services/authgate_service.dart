@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:quizbit/core/services/supabase_service.dart';
+import 'package:quizbit/core/utils/snackbar_helper.dart';
 import 'package:quizbit/features/auth/screens/login.dart';
 
 class AuthgateService extends StatelessWidget {
