@@ -45,7 +45,6 @@ class _QuizScreenState extends State<QuizScreen> {
                           bottomRight: Radius.circular(8),
                         ),
                         child: Image.network(
-                          // "https://images.unsplash.com/photo-1778918027232-ee2527f92946?w=1920&h=1080&fit=crop&q=80",
                           questionModel.questionImageUrl!,
                           fit: BoxFit.cover,
                         ),

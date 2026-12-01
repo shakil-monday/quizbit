@@ -1,5 +1,6 @@
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:quizbit/features/auth/auth_controller.dart';
+import 'package:quizbit/features/auth/screens/login.dart';
 import 'package:quizbit/features/quizdetail/quizdetail_screen.dart';
 import 'package:quizbit/model/quizModel.dart';
 import 'package:quizbit/widgets/custom_slidershow.dart';
@@ -13,6 +14,32 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final AuthController _controller = AuthController();
+
+  bool isLoading = false;
+  String? errorMessage;
+
+  Future<void> _logout() async {
+    setState(() {
+      isLoading = true;
+      errorMessage = null;
+    });
+
+    bool success = await _controller.logout();
+
+    setState(() {
+      isLoading = false;
+      errorMessage = _controller.errorMessage;
+    });
+
+    if (success) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => LoginScreen()),
+      );
+    }
+  }
+
   QuizModel lastestQuizModel = QuizModel(
     title: "Gurat Tourism",
     coverImageUrl: "https://media.istockphoto.com/id/621720754/photo/jain-temples-on-top-of-shatrunjaya-hill.jpg?s=612x612&w=0&k=20&c=xXsrlNGzjkFRbkapnM-1I84mBnN4_6sjZQsf63u9lrE=",
@@ -29,7 +56,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      drawer: Drawer(),
+      drawer: Drawer(
+        child: ElevatedButton(onPressed: _logout, child: Text("LOGOUT")),
+      ),
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text(

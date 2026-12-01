@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:quizbit/core/services/authgate_service.dart';
 import 'package:quizbit/features/auth/auth_controller.dart';
 import 'package:quizbit/features/quiz/questionModel.dart';
 import 'package:quizbit/model/quizModel.dart';
@@ -353,20 +354,40 @@ class _QuizDetailScreenState extends State<QuizDetailScreen> {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => QuizScreen(
-                    questionModel: Questionmodel(
-                      question: "What is the capital of Bangladesh?",
-                      option1: "Chittagong",
-                      option2: "Dhaka",
-                      option3: "Sylhet",
-                      option4: "Barisal",
-                      correctOpt: "2",
-                      questionImageUrl: widget.quizModel.coverImageUrl,
-                      questionMoney: 30_000,
+                  builder: (context) => AuthgateService(
+                    nextScreen: QuizScreen(
+                      questionModel: Questionmodel(
+                        question: "What is the capital of Bangladesh?",
+                        option1: "Chittagong",
+                        option2: "Dhaka",
+                        option3: "Sylhet",
+                        option4: "Barisal",
+                        correctOpt: "2",
+                        questionImageUrl: widget.quizModel.coverImageUrl,
+                        questionMoney: 30_000,
+                      ),
                     ),
                   ),
                 ),
               );
+
+              // Navigator.push(
+              //   context,
+              //   MaterialPageRoute(
+              //     builder: (context) => QuizScreen(
+              //       questionModel: Questionmodel(
+              //         question: "What is the capital of Bangladesh?",
+              //         option1: "Chittagong",
+              //         option2: "Dhaka",
+              //         option3: "Sylhet",
+              //         option4: "Barisal",
+              //         correctOpt: "2",
+              //         questionImageUrl: widget.quizModel.coverImageUrl,
+              //         questionMoney: 30_000,
+              //       ),
+              //     ),
+              //   ),
+              // );
             },
             child: Text(
               "START",

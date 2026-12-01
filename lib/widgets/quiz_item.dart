@@ -10,7 +10,7 @@ class QuizeItem extends StatelessWidget {
   // int playCount;
   // int level;
 
-  QuizModel quizModel;
+  final QuizModel quizModel;
 
   // QuizeItem({
   //   super.key,
@@ -67,7 +67,7 @@ class QuizeItem extends StatelessWidget {
             Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
-                color: Colors.black.withOpacity(0.4),
+                color: Colors.black45,
               ),
             ),
             Positioned(
